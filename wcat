@@ -13,13 +13,14 @@ try:
 	try:
 		arg=sys.argv[1]
 	except IndexError:
-		sys.stderr.write("wcat: Fehler: Argument 1 fehlt. Bitte eine Datei angeben\n")
+		subprocess.run(['clear'])
+		sys.stderr.write("wcat: Fehler: Argument 1 fehlt. Bitte eine Datei angeben [ERR1]\n")
 		exit(1)
 
 	try:
 		if sys.argv[2]:
-			sys.stderr.write("wcat: Fehler: Zu viele Argumente\n")
-			exit()
+			sys.stderr.write("wcat: Fehler: Zu viele Argumente [ERR2]\n")
+			exit(2)
 	except IndexError:
 		pass
 

@@ -1,3 +1,5 @@
+#!/bin/bash
+
 echo "Add all files..."
 echo "Status:"
 echo
