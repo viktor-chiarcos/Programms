@@ -1,6 +1,14 @@
 #!/bin/python3
 
 import subprocess,sys,time
+"""
+def Menu(action="default"):
+	if action == default:
+		byte=sys.stdin.read()
+		if byte=="m":
+			pass
+	if a
+"""
 try:
 	try:
 		arg=sys.argv[1]
@@ -39,7 +47,11 @@ try:
 			print(f"\033[44m{arg}\033[0m")
 			zeit_alt=zeit
 		else:
-			pass
+			try:
+				subprocess.run(["python3","-c","import sys ; sys.stdin.read()"], timeout=0.3)
+				print(readlines)
+			except subprocess.TimeoutExpired:
+				pass
 except EOFError:
 	subprocess.run(['clear'])
 	pass
