@@ -1,6 +1,6 @@
 #!/bin/python3
 
-import subprocess,sys
+import subprocess,sys,time
 try:
 	try:
 		arg=sys.argv[1]
@@ -20,7 +20,9 @@ try:
 	if zeit.returncode != 0:
 		print(zeit.stderr.strip())
 		exit()
-
+	subprocess.run(['clear'])
+	print("\033[44mwcat von viktor-chiarcos\033[0m")
+	time.sleep(0.5)
 	zeit_alt=None
 	while True:
 		zeit=subprocess.run(['ls', '--full-time', arg], text=True, capture_output=True)
