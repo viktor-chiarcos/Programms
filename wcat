@@ -2,38 +2,45 @@
 
 import subprocess,sys
 try:
-	arg=sys.argv[1]
-except IndexError:
-	sys.stderr.write("wcat: Fehler: Argument 1 fehlt. Bitte eine Datei angeben\n")
-	exit(1)
+	try:
+		arg=sys.argv[1]
+	except IndexError:
+		sys.stderr.write("wcat: Fehler: Argument 1 fehlt. Bitte eine Datei angeben\n")
+		exit(1)
 
-try:
-	if sys.argv[2]:
-		sys.stderr.write("wcat: Fehler: Zu viele Argumente\n")
-		exit()
-except IndexError:
-	pass
-
-
-zeit=subprocess.run(['ls', '--full-time', arg ], text=True, capture_output=True)
-if zeit.returncode != 0:
-	print(zeit.stderr.strip())
-	exit()
-
-zeit_alt=None
-while True:
-	zeit=subprocess.run(['ls', '--full-time', arg], text=True, capture_output=True)
-	zeit=subprocess.run(['sed','s/  */\t/g'], text=True, capture_output=True, input=zeit.stdout)
-	zeit=subprocess.run(['cut', '-f', '6,7'], text=True, capture_output=True, input=zeit.stdout)
-	zeit=zeit.stdout.split("\t")
-	
-	zeit=f"{zeit[0]} {zeit[1]}"
-	if zeit!=zeit_alt:
-		subprocess.run(['clear'])
-		
-		subprocess.run(['cat',arg])
-		print("\n\n")
-		print(f"Datei: {arg} Letztes Änderungsdatum: {zeit}")
-		zeit_alt=zeit
-	else:
+	try:
+		if sys.argv[2]:
+			sys.stderr.write("wcat: Fehler: Zu viele Argumente\n")
+			exit()
+	except IndexError:
 		pass
+
+
+	zeit=subprocess.run(['ls', '--full-time', arg ], text=True, capture_output=True)
+	if zeit.returncode != 0:
+		print(zeit.stderr.strip())
+		exit()
+
+	zeit_alt=None
+	while True:
+		zeit=subprocess.run(['ls', '--full-time', arg], text=True, capture_output=True)
+		zeit=subprocess.run(['sed','s/  */\t/g'], text=True, capture_output=True, input=zeit.stdout)
+		zeit=subprocess.run(['cut', '-f', '6,7'], text=True, capture_output=True, input=zeit.stdout)
+		zeit=zeit.stdout.split("\t")
+		
+		zeit=f"{zeit[0]} {zeit[1]}"
+		if zeit!=zeit_alt:
+			subprocess.run(['clear'])
+			
+			subprocess.run(['cat',arg])
+			print("\n\n")
+			print(f"\033[44m{arg}\033[0m")
+			zeit_alt=zeit
+		else:
+			pass
+except EOFError:
+	subprocess.run(['clear'])
+	pass
+except KeyboardInterrupt:
+	subprocess.run(['clear'])
+	pass
